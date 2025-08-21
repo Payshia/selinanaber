@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selina</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: black;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    button {
+      padding: 20px 40px;
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+      background: red;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    #scary {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: black;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    #scary img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="confirmAndScare()">Selina buraya tıkla</button>
+  
+  <div id="scary">
+    <img src="https://i.ytimg.com/vi/uZpMmP5EUEI/hqdefault.jpg" alt="Scary">
+  </div>
+
+  <script>
+    function confirmAndScare() {
+      if (confirm("Emin misin?")) {
+        const scary = document.getElementById("scary");
+        scary.style.display = "flex";
+        setTimeout(() => {
+          scary.style.display = "none";
+        }, 3000);
+      }
+    }
+  </script>
+</body>
+</html>
